@@ -93,7 +93,7 @@ function Homepage() {
       {/* Floating Frosted Glass Navbar */}
       <Navbar />
 
-      <main className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 lg:px-10">
+      <main className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
         {/* HERO SECTION */}
         <section className="pt-12 pb-20 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
@@ -411,7 +411,7 @@ function Homepage() {
 
       {/* MINIMAL GLASS FOOTER */}
       <footer className="relative z-10 border-t border-[#F5EFE6]/10 bg-[#08110E]/70 backdrop-blur-md">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-xs sm:text-sm text-[#A3B1AC]">
             {user_info.footer}
           </p>

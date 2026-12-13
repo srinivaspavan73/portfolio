@@ -18,7 +18,7 @@ function Navbar() {
     <header className="sticky top-4 z-50 px-4 sm:px-6">
       <nav
         aria-label="Primary Navigation"
-        className="mx-auto max-w-5xl rounded-full glass-panel px-4 sm:px-6 py-2.5 flex items-center justify-between gap-4"
+        className="mx-auto max-w-7xl rounded-full glass-panel px-4 sm:px-6 py-2.5 flex items-center justify-between gap-4"
       >
         {/* Left: Profile Avatar + Name */}
         <a
@@ -26,11 +26,15 @@ function Navbar() {
           className="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C] rounded-full pr-2"
         >
           <span className="relative flex items-center justify-center w-9 h-9 rounded-full bg-[#08110E]/90 border border-[#F5EFE6]/15 group-hover:border-[#EA580C]/60 transition-colors duration-300 shadow-inner">
-            <img
-              src="/profilepic.png"
-              alt={user_info.main.name}
-              className="w-full h-full rounded-full object-cover object-top"
-            />
+<img
+  src="/profilepic.png"
+  alt={user_info.main.name}
+  width={36}
+  height={36}
+  loading="eager"
+  fetchPriority="high"
+  className="w-full h-full rounded-full object-cover object-top"
+/>
             <span
               aria-hidden="true"
               className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[#10B981] ring-2 ring-[#0E1A16]"
@@ -107,7 +111,7 @@ function Navbar() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -10, scale: 0.98 }}
             transition={{ duration: 0.2 }}
-            className="md:hidden mx-auto max-w-5xl mt-2 rounded-2xl glass-panel p-4 flex flex-col gap-1.5"
+            className="md:hidden mx-auto max-w-7xl mt-2 rounded-2xl glass-panel p-4 flex flex-col gap-1.5"
           >
             {NAV_LINKS.map((item) => (
               <a
