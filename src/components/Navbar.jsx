@@ -20,15 +20,17 @@ function Navbar() {
         aria-label="Primary Navigation"
         className="mx-auto max-w-5xl rounded-full glass-panel px-4 sm:px-6 py-2.5 flex items-center justify-between gap-4"
       >
-        {/* Left: Monogram + Name */}
+        {/* Left: Profile Avatar + Name */}
         <a
           href="#top"
           className="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C] rounded-full pr-2"
         >
           <span className="relative flex items-center justify-center w-9 h-9 rounded-full bg-[#08110E]/90 border border-[#F5EFE6]/15 group-hover:border-[#EA580C]/60 transition-colors duration-300 shadow-inner">
-            <span className="font-mono text-xs font-semibold tracking-wider text-[#F5EFE6]">
-              BPK
-            </span>
+            <img
+              src="/profilepic.png"
+              alt={user_info.main.name}
+              className="w-full h-full rounded-full object-cover object-top"
+            />
             <span
               aria-hidden="true"
               className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[#10B981] ring-2 ring-[#0E1A16]"
