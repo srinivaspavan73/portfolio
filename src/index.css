@@ -3,11 +3,64 @@
 @tailwind utilities;
 
 :root {
-  font-family: "Heebo", sans-serif;
-
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  color-scheme: dark;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   scroll-behavior: smooth;
+}
+
+html,
+body {
+  background-color: #08110E;
+  color: #F5EFE6;
+  overflow-x: hidden;
+}
+
+/* Subtle SVG film-grain texture overlay */
+.film-grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.03;
+  pointer-events: none;
+}
+
+/* Smoked Emerald Frosted Glass */
+.glass-panel {
+  background: rgba(14, 26, 22, 0.6);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(245, 239, 230, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 20px 50px -15px rgba(0, 0, 0, 0.55);
+}
+
+.glass-panel-hover {
+  transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+}
+
+.glass-panel-hover:hover {
+  border-color: rgba(234, 88, 12, 0.4);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 18px 18px 42px -28px rgba(234, 88, 12, 0.25),
+    0 24px 55px -15px rgba(0, 0, 0, 0.65);
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #08110E;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(163, 177, 172, 0.2);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(234, 88, 12, 0.5);
 }
