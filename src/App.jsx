@@ -1,35 +1,10 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
-import Homepage from './pages/Homepage'
-import NotFound from './pages/404'
-import { useEffect, useState } from 'react';
-import { createContext } from 'react';
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import Homepage from "./pages/Homepage.jsx";
 
-export const AppContext = createContext();
-
-function App() {
-	const savedTheme = localStorage.getItem("theme");
-    const [theme, setTheme] = useState(savedTheme || "dark");
-
-	useEffect(() => {
-        document.documentElement.classList.toggle("dark", theme === "dark");
-
-        localStorage.setItem("theme", theme);
-    }, [theme]);
-
-	const switchTheme = () => {
-        setTheme(theme === "dark" ? "light" : "dark");
-    };
-
-	return (
-		<AppContext.Provider value={{ theme, switchTheme }}>
-			<BrowserRouter>
-				<Routes>
-					<Route path="/" element={<Homepage />} />
-					<Route path="*" element={<NotFound />} />
-				</Routes>
-			</BrowserRouter>
-		</AppContext.Provider>
-	)
+function NotFound() {
+  return <main className="not-found"><span className="eyebrow copper">404 / LOST IN THE ORBIT</span><h1>Nothing here,<br /><em>for now.</em></h1><a className="button button-copper" href="/">Return home ↗</a></main>;
 }
 
-export default App
+export default function App() {
+  return <BrowserRouter><Routes><Route path="/" element={<Homepage />} /><Route path="*" element={<NotFound />} /></Routes></BrowserRouter>;
+}
